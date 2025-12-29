@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Loan SaaS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css-main.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<div class="app">
+
+  <header>
+    <h1>Loan SaaS</h1>
+    <button id="themeToggle">🌙</button>
+  </header>
+
+  <nav>
+    <button data-page="dashboard">Dashboard</button>
+    <button data-page="historyPage">Histórico</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page active">
+
+    <!-- INPUTS -->
+    <div class="grid">
+      <div class="card">
+        <label>Valor do Empréstimo</label>
+        <input id="balance" type="number">
+      </div>
+
+      <div class="card">
+        <label>Juros (% ao mês)</label>
+        <input id="interest" type="number">
+      </div>
+
+      <div class="card">
+        <label>Duração (anos)</label>
+        <input id="years" type="number">
+      </div>
+
+      <div class="card">
+        <label>Tipo de Juros</label>
+        <select id="interestType">
+          <option value="simple">Simples</option>
+          <option value="compound">Compostos</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="primary" onclick="calculate()">Calcular</button>
+
+    <!-- METRICS -->
+    <div class="grid">
+      <div class="card metric">
+        <span>Saldo Devedor</span>
+        <p id="balanceValue">R$ 0,00</p>
+      </div>
+
+      <div class="card metric">
+        <span>Patrimônio Líquido</span>
+        <p id="equityValue">R$ 0,00</p>
+      </div>
+
+      <div class="card metric">
+        <span>Juros ao Mês</span>
+        <p id="interestValue">0%</p>
+      </div>
+
+      <div class="card metric highlight">
+        <span>Total a Pagar</span>
+        <p id="totalPaid">R$ 0,00</p>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+      <div class="chart-header">
+        <h3>Gráfico</h3>
+        <button onclick="exportChart()">Exportar PNG</button>
+      </div>
+      <canvas id="chart"></canvas>
+    </div>
+
+  </section>
+
+  <!-- HISTORY -->
+  <section id="historyPage" class="page">
+    <div class="card">
+      <h3>Histórico</h3>
+      <ul id="history"></ul>
+    </div>
+  </section>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
